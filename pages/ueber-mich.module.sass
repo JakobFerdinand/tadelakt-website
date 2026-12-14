@@ -64,34 +64,38 @@
     border-top: 1px solid rgb(28 39 148 / .25)
 
 // Headings in the print layout are small monospace caps, section numbers sit in
-// filled circles.
+// filled circles. The flyer runs its section headlines about a quarter larger
+// than the body text.
 .workTitle, .headline, .dotTitle
   font-family: 'Saans Mono Atelier', 'Courier New', monospace
   font-weight: 400
-  font-size: clamp(.9375rem, 1.1vw, 1.1875rem)
+  font-size: clamp(1.125rem, 1.3vw, 1.25rem)
   letter-spacing: .08em
   text-transform: uppercase
   line-height: 1.5
 
 .workTitle
   display: flex
-  align-items: center
+  align-items: flex-start
   gap: .65em
   margin-bottom: 1.25em
 
+// The flyer's section badge is an oval, not a circle: its bottom edge sits on
+// the headline baseline (slightly below it), its top rises above the capitals.
 .number
   display: inline-flex
   align-items: center
   justify-content: center
   flex-shrink: 0
-  width: 1.5em
-  height: 1.5em
+  width: .8em
+  height: 1.05em
+  margin-top: .26em
   border-radius: 50%
   background: currentColor
 
   span
     color: #fff
-    font-size: .95em
+    font-size: .7em
 
 .headline
   margin-bottom: 1.25em
@@ -271,9 +275,6 @@
 
   .workTitle
     align-items: flex-start
-
-    .number
-      margin-top: .2em
 
   .material
     grid-template-columns: 1fr
