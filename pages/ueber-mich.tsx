@@ -7,12 +7,12 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Head from 'next/head';
-import styles from './flyer.module.sass';
+import styles from './ueber-mich.module.sass';
 
-const title = 'Flyer | Atelier Manfred Wegenschimmel';
+const title = 'Über mich | Atelier Manfred Wegenschimmel';
 const description =
-  'Flyer des Ateliers Manfred Wegenschimmel: Zwischen Wandlung und tätiger Hoffnung, Materialethik, die Große Göttin, das I Ging, das Labyrinth und die QR-Code-Arbeiten Empört Euch – Indignez-vous.';
-const url = 'https://www.tadelakt.at/flyer/';
+  'Über Manfred Wegenschimmel: Zwischen Wandlung und tätiger Hoffnung, Materialethik, die Große Göttin, das I Ging, das Labyrinth und die QR-Code-Arbeiten Empört Euch – Indignez-vous.';
+const url = 'https://www.tadelakt.at/ueber-mich/';
 
 function SectionNumber({ number }: { number: number }) {
   return (
@@ -22,7 +22,7 @@ function SectionNumber({ number }: { number: number }) {
   );
 }
 
-export default function Flyer() {
+export default function UeberMich() {
   return (
     <>
       <Head>
@@ -39,7 +39,7 @@ export default function Flyer() {
         <meta property="og:url" content={url} />
         <meta
           property="og:image"
-          content="https://www.tadelakt.at/flyer/grosse-goettin-2.webp"
+          content="https://www.tadelakt.at/ueber-mich/grosse-goettin-2.webp"
         />
         <meta
           property="og:image:alt"
@@ -47,14 +47,14 @@ export default function Flyer() {
         />
         <link
           rel="preload"
-          href="/flyer/fonts/Saans-Regular.woff2"
+          href="/ueber-mich/fonts/Saans-Regular.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
         />
         <link
           rel="preload"
-          href="/flyer/fonts/SaansMono-Regular.woff2"
+          href="/ueber-mich/fonts/SaansMono-Regular.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
@@ -64,7 +64,7 @@ export default function Flyer() {
         {/* First printed sheet: section 1, about, material ethics, partners, contact. */}
         <section
           className={styles.sheet}
-          aria-label="Flyer Seite 1: Zwischen Wandlung und tätiger Hoffnung"
+          aria-label="Seite 1: Zwischen Wandlung und tätiger Hoffnung"
         >
           <div className={styles.masthead}>
             <div>
@@ -109,7 +109,7 @@ export default function Flyer() {
             </div>
             <figure className={styles.portrait}>
               <img
-                src="/flyer/atelier-portrait.webp"
+                src="/ueber-mich/atelier-portrait.webp"
                 width={523}
                 height={784}
                 alt="Manfred Wegenschimmel arbeitet an Reliefplatten mit I-Ging-Hexagrammen"
@@ -173,7 +173,7 @@ export default function Flyer() {
           <div className={styles.material}>
             <figure className={styles.textures}>
               <img
-                src="/flyer/materialethik-1.webp"
+                src="/ueber-mich/materialethik-1.webp"
                 width={506}
                 height={513}
                 alt="Marmorierte Kalkoberfläche in Braun- und Rottönen"
@@ -181,7 +181,7 @@ export default function Flyer() {
                 decoding="async"
               />
               <img
-                src="/flyer/materialethik-2.webp"
+                src="/ueber-mich/materialethik-2.webp"
                 width={507}
                 height={513}
                 alt="Rote Kalkoberfläche mit vertikalen Verläufen"
@@ -189,7 +189,7 @@ export default function Flyer() {
                 decoding="async"
               />
               <img
-                src="/flyer/materialethik-3.webp"
+                src="/ueber-mich/materialethik-3.webp"
                 width={506}
                 height={513}
                 alt="Grüne Kalkoberfläche mit vertikalen Verläufen"
@@ -246,7 +246,7 @@ export default function Flyer() {
         {/* Second printed sheet: sections 2 to 5. */}
         <section
           className={styles.sheet}
-          aria-label="Flyer Seite 2: Die Große Göttin, I Ging, das Labyrinth und Empört Euch"
+          aria-label="Seite 2: Die Große Göttin, I Ging, das Labyrinth und Empört Euch"
         >
           <article className={styles.work}>
             <h2 className={styles.workTitle}>
@@ -283,7 +283,7 @@ export default function Flyer() {
               </div>
               <figure>
                 <img
-                  src="/flyer/grosse-goettin-1.webp"
+                  src="/ueber-mich/grosse-goettin-1.webp"
                   width={827}
                   height={651}
                   alt="Weißes Tadelakt-Relief mit kreisförmiger Vertiefung"
@@ -293,7 +293,7 @@ export default function Flyer() {
               </figure>
               <figure>
                 <img
-                  src="/flyer/grosse-goettin-2.webp"
+                  src="/ueber-mich/grosse-goettin-2.webp"
                   width={818}
                   height={651}
                   alt="Drei Tadelakt-Reliefs in Weiß, Rot und Schwarz mit kreisförmigen Vertiefungen"
@@ -320,7 +320,7 @@ export default function Flyer() {
             <div className={styles.quad}>
               <figure>
                 <img
-                  src="/flyer/i-ging-1.webp"
+                  src="/ueber-mich/i-ging-1.webp"
                   width={827}
                   height={651}
                   alt="Wand aus Tadelakt-Reliefs mit eingeritzten I-Ging-Hexagrammen"
@@ -330,7 +330,7 @@ export default function Flyer() {
               </figure>
               <figure>
                 <img
-                  src="/flyer/i-ging-2.webp"
+                  src="/ueber-mich/i-ging-2.webp"
                   width={827}
                   height={642}
                   alt="Ockerfarbenes Tadelakt-Relief mit sechs eingeritzten Streifen"
@@ -415,7 +415,7 @@ export default function Flyer() {
               </div>
               <figure>
                 <img
-                  src="/flyer/labyrinth-1.webp"
+                  src="/ueber-mich/labyrinth-1.webp"
                   width={827}
                   height={651}
                   alt="Beiges Tadelakt-Relief mit klassischem Labyrinth"
@@ -425,7 +425,7 @@ export default function Flyer() {
               </figure>
               <figure>
                 <img
-                  src="/flyer/labyrinth-2.webp"
+                  src="/ueber-mich/labyrinth-2.webp"
                   width={827}
                   height={642}
                   alt="Dunkles Tadelakt-Relief mit Spiral-Labyrinth auf ziegelrotem Rand"
@@ -486,7 +486,7 @@ export default function Flyer() {
                 {[1, 2, 3, 4].map((number) => (
                   <figure key={number}>
                     <img
-                      src={`/flyer/empoert-euch-${number}.webp`}
+                      src={`/ueber-mich/empoert-euch-${number}.webp`}
                       width={394}
                       height={403}
                       alt={`Tadelakt-Relief mit QR-Code, Aufnahme ${number}`}

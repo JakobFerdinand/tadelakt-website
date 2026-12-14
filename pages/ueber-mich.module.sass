@@ -1,13 +1,13 @@
 @font-face
-  font-family: 'Saans Flyer'
-  src: url('/flyer/fonts/Saans-Regular.woff2') format('woff2')
+  font-family: 'Saans Atelier'
+  src: url('/ueber-mich/fonts/Saans-Regular.woff2') format('woff2')
   font-style: normal
   font-weight: 400
   font-display: swap
 
 @font-face
-  font-family: 'Saans Mono Flyer'
-  src: url('/flyer/fonts/SaansMono-Regular.woff2') format('woff2')
+  font-family: 'Saans Mono Atelier'
+  src: url('/ueber-mich/fonts/SaansMono-Regular.woff2') format('woff2')
   font-style: normal
   font-weight: 400
   font-display: swap
@@ -15,7 +15,7 @@
 .page
   background: #fff
   color: #1c2794
-  font-family: 'Saans Flyer', Arial, sans-serif
+  font-family: 'Saans Atelier', Arial, sans-serif
   font-weight: 400
   font-synthesis: none
   line-height: 1.45
@@ -53,7 +53,7 @@
       outline: 2px solid currentColor
       outline-offset: 5px
 
-// Each printed sheet of the flyer maps to one section, stacked in reading
+// Each printed sheet maps to one section, stacked in reading
 // order: sheet one with section 1, sheet two with sections 2 to 5.
 .sheet
   max-width: 104rem
@@ -63,10 +63,10 @@
   & + .sheet
     border-top: 1px solid rgb(28 39 148 / .25)
 
-// Headings in the flyer are small monospace caps, section numbers sit in
+// Headings in the print layout are small monospace caps, section numbers sit in
 // filled circles.
 .workTitle, .headline, .dotTitle
-  font-family: 'Saans Mono Flyer', 'Courier New', monospace
+  font-family: 'Saans Mono Atelier', 'Courier New', monospace
   font-weight: 400
   font-size: clamp(.9375rem, 1.1vw, 1.1875rem)
   letter-spacing: .08em
@@ -132,7 +132,7 @@
 
 .brand
   .brandName
-    font-family: 'Saans Mono Flyer', 'Courier New', monospace
+    font-family: 'Saans Mono Atelier', 'Courier New', monospace
     font-weight: 400
     font-size: clamp(1.9rem, 3.3vw, 3.9rem)
     line-height: 1.05
@@ -147,7 +147,7 @@
     justify-content: space-between
     gap: 1rem
     margin-top: .9em
-    font-family: 'Saans Mono Flyer', 'Courier New', monospace
+    font-family: 'Saans Mono Atelier', 'Courier New', monospace
     font-size: clamp(.6875rem, .9vw, 1rem)
     letter-spacing: .06em
 
@@ -163,7 +163,7 @@
   gap: 2.5rem
 
 .quote
-  font-family: 'Saans Mono Flyer', 'Courier New', monospace
+  font-family: 'Saans Mono Atelier', 'Courier New', monospace
   font-size: clamp(.8125rem, 1vw, 1.0625rem)
   letter-spacing: .04em
 
@@ -186,7 +186,7 @@
       margin-top: .25em
 
     a
-      font-family: 'Saans Mono Flyer', 'Courier New', monospace
+      font-family: 'Saans Mono Atelier', 'Courier New', monospace
       font-size: .9em
       letter-spacing: .04em
 
@@ -200,7 +200,7 @@
   justify-content: space-between
   padding: 2rem 4vw 3rem
   border-top: 1px solid rgb(28 39 148 / .25)
-  font-family: 'Saans Mono Flyer', 'Courier New', monospace
+  font-family: 'Saans Mono Atelier', 'Courier New', monospace
   font-size: clamp(.6875rem, .85vw, .9375rem)
   letter-spacing: .06em
   text-transform: uppercase
@@ -211,7 +211,7 @@
   address
     font-style: normal
 
-// Sheet two reproduces the flyer's four-column work grids: the text and
+// Sheet two reproduces the four-column work grids: the text and
 // photograph columns keep their printed positions.
 .work
   & + .work
