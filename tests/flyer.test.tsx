@@ -36,15 +36,21 @@ test('flyer maps both printed sheets in reading order', () => {
     'Wandlung ist das Wesen der Materie.',
   );
   expect(sheets[0].textContent).toContain('Panta rhei');
-  expect(first.getByText('KIRCHENPLATZ 5, 4943 GEINBERG')).toBeDefined();
+  expect(sheets[0].textContent).not.toContain('KIRCHENPLATZ 5');
+  expect(screen.getByText('KIRCHENPLATZ 5, 4943 GEINBERG')).toBeDefined();
   expect(
-    first.getByRole('link', { name: '0043 676 6258629' }).getAttribute('href'),
+    screen.getByRole('link', { name: '0043 676 6258629' }).getAttribute('href'),
   ).toBe('tel:+436766258629');
   expect(
-    first
+    screen
       .getByRole('link', { name: 'M.WEGENSCHIMMEL@GMAIL.COM' })
       .getAttribute('href'),
   ).toBe('mailto:m.wegenschimmel@gmail.com');
+  // The contact block appears exactly once, at the very end of the page.
+  expect(
+    screen.getByText('KIRCHENPLATZ 5, 4943 GEINBERG').parentElement,
+  ).not.toBe(sheets[0]);
+  expect(screen.queryByText('Jakob Wegenschimmel')).toBeNull();
 
   const second = within(sheets[1]);
   const workTitles = second
