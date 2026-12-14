@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import Flyer from '../pages/flyer';
+import UeberMich from '../pages/ueber-mich';
 
 afterEach(cleanup);
 
-test('flyer maps both printed sheets in reading order', () => {
-  const { container } = render(<Flyer />);
+test('ueber-mich page maps both printed sheets in reading order', () => {
+  const { container } = render(<UeberMich />);
   expect(container.querySelector('header, nav, footer')).toBeNull();
   const sheets = screen.getAllByRole('region');
   expect(sheets).toHaveLength(2);
@@ -66,24 +66,24 @@ test('flyer maps both printed sheets in reading order', () => {
   expect(sheets[1].textContent).toContain('„EMPÖRT EUCH!“');
 });
 
-test('flyer embeds all fourteen photographs', () => {
-  render(<Flyer />);
+test('ueber-mich page embeds all fourteen photographs', () => {
+  render(<UeberMich />);
   const images = screen.getAllByRole('img');
   expect(images).toHaveLength(14);
   for (const image of images) {
     const src = image.getAttribute('src');
-    expect(src).toMatch(/^\/flyer\/.+\.webp$/);
+    expect(src).toMatch(/^\/ueber-mich\/.+\.webp$/);
     expect(image.getAttribute('alt')).toBeTruthy();
     expect(image.getAttribute('width')).toBe(image.getAttribute('width'));
   }
   const sources = images.map((image) => image.getAttribute('src'));
-  expect(sources).toContain('/flyer/atelier-portrait.webp');
-  expect(sources).toContain('/flyer/grosse-goettin-1.webp');
-  expect(sources).toContain('/flyer/grosse-goettin-2.webp');
-  expect(sources).toContain('/flyer/i-ging-1.webp');
-  expect(sources).toContain('/flyer/i-ging-2.webp');
-  expect(sources).toContain('/flyer/labyrinth-1.webp');
-  expect(sources).toContain('/flyer/labyrinth-2.webp');
+  expect(sources).toContain('/ueber-mich/atelier-portrait.webp');
+  expect(sources).toContain('/ueber-mich/grosse-goettin-1.webp');
+  expect(sources).toContain('/ueber-mich/grosse-goettin-2.webp');
+  expect(sources).toContain('/ueber-mich/i-ging-1.webp');
+  expect(sources).toContain('/ueber-mich/i-ging-2.webp');
+  expect(sources).toContain('/ueber-mich/labyrinth-1.webp');
+  expect(sources).toContain('/ueber-mich/labyrinth-2.webp');
   expect(sources.filter((src) => src?.includes('empoert-euch-'))).toHaveLength(
     4,
   );

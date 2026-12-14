@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('flyer maps both printed sheets without clipped or broken assets', async ({
+test('ueber-mich page maps both printed sheets without clipped or broken assets', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -13,8 +13,8 @@ test('flyer maps both printed sheets without clipped or broken assets', async ({
       errors.push(`${response.status()} ${response.url()}`);
   });
   await page.setViewportSize({ width: 1920, height: 1080 });
-  expect((await page.goto('/flyer/'))?.status()).toBe(200);
-  await expect(page).toHaveTitle(/Flyer/);
+  expect((await page.goto('/ueber-mich/'))?.status()).toBe(200);
+  await expect(page).toHaveTitle(/Über mich/);
   await expect(page.locator('header, nav, footer')).toHaveCount(0);
   await expect(page.locator('main > section')).toHaveCount(2);
   await page.evaluate(() => document.fonts.ready);
@@ -24,7 +24,7 @@ test('flyer maps both printed sheets without clipped or broken assets', async ({
         .filter((font) => font.status === 'loaded')
         .map((font) => font.family),
     ),
-  ).toEqual(expect.arrayContaining(['Saans Flyer', 'Saans Mono Flyer']));
+  ).toEqual(expect.arrayContaining(['Saans Atelier', 'Saans Mono Atelier']));
   expect(
     await page.locator('main').evaluate((main) => getComputedStyle(main).color),
   ).toBe('rgb(28, 39, 148)');
@@ -39,7 +39,7 @@ test('flyer maps both printed sheets without clipped or broken assets', async ({
     ),
   ).toBe(true);
 
-  // Every embedded photograph must decode, in flyer order: sheet one first.
+  // Every embedded photograph must decode, in page order: sheet one first.
   const sources = [
     'atelier-portrait',
     'materialethik-1',
@@ -62,7 +62,7 @@ test('flyer maps both printed sheets without clipped or broken assets', async ({
     const image = images.nth(index);
     await image.scrollIntoViewIfNeeded();
     await image.evaluate((element: HTMLImageElement) => element.decode());
-    expect(await image.getAttribute('src')).toContain(`/flyer/${name}`);
+    expect(await image.getAttribute('src')).toContain(`/ueber-mich/${name}`);
     expect(
       await image.evaluate(
         (element: HTMLImageElement) => element.naturalWidth > 0,
@@ -72,7 +72,7 @@ test('flyer maps both printed sheets without clipped or broken assets', async ({
   expect(errors).toEqual([]);
 });
 
-test('flyer stacks its columns on small screens without overflow', async ({
+test('ueber-mich page stacks its columns on small screens without overflow', async ({
   page,
 }) => {
   for (const viewport of [
@@ -81,7 +81,7 @@ test('flyer stacks its columns on small screens without overflow', async ({
     { width: 820, height: 1180 },
   ]) {
     await page.setViewportSize(viewport);
-    expect((await page.goto('/flyer/'))?.status()).toBe(200);
+    expect((await page.goto('/ueber-mich/'))?.status()).toBe(200);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -103,8 +103,10 @@ test('flyer stacks its columns on small screens without overflow', async ({
   }
 });
 
-test('flyer contact links remain keyboard accessible', async ({ page }) => {
-  await page.goto('/flyer/');
+test('ueber-mich contact links remain keyboard accessible', async ({
+  page,
+}) => {
+  await page.goto('/ueber-mich/');
   const phone = page.getByRole('link', { name: '0043 676 6258629' });
   const email = page.getByRole('link', { name: 'M.WEGENSCHIMMEL@GMAIL.COM' });
   await expect(phone).toHaveJSProperty('tabIndex', 0);
