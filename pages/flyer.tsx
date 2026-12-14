@@ -242,28 +242,6 @@ export default function Flyer() {
             </div>
             <p className={styles.quote}>Wandlung ist das Wesen der Materie.</p>
           </div>
-          <div className={styles.contactBar}>
-            <a href="tel:+436766258629">
-              <FontAwesomeIcon icon={faPhone} fixedWidth />
-              0043 676 6258629
-            </a>
-            <a href="mailto:m.wegenschimmel@gmail.com">
-              <FontAwesomeIcon icon={faEnvelope} fixedWidth />
-              M.WEGENSCHIMMEL@GMAIL.COM
-            </a>
-            <a href="/">
-              <FontAwesomeIcon icon={faGlobe} fixedWidth />
-              MANFREDWEGENSCHIMMEL.COM
-            </a>
-            <a href="https://www.instagram.com/manfred_wegenschimmel/">
-              <FontAwesomeIcon icon={faInstagram} fixedWidth />
-              MANFRED_WEGENSCHIMMEL
-            </a>
-            <address>
-              <FontAwesomeIcon icon={faLocationDot} fixedWidth />
-              KIRCHENPLATZ 5, 4943 GEINBERG
-            </address>
-          </div>
         </section>
         {/* Second printed sheet: sections 2 to 5. */}
         <section
@@ -525,7 +503,6 @@ export default function Flyer() {
           <h2 className={styles.dotTitle}>Cooperation Partners</h2>
           <ul>
             <li>Cornelia Wegenschimmel</li>
-            <li>Jakob Wegenschimmel</li>
             <li>
               Paula Wegenschimmel &amp; Matthias Warter
               <p>PamaPama Creative Collective for Photography</p>
@@ -539,6 +516,28 @@ export default function Flyer() {
               </p>
             </li>
           </ul>
+        </div>
+        <div className={styles.contactBar}>
+          <a href="tel:+436766258629">
+            <FontAwesomeIcon icon={faPhone} fixedWidth />
+            0043 676 6258629
+          </a>
+          <a href="mailto:m.wegenschimmel@gmail.com">
+            <FontAwesomeIcon icon={faEnvelope} fixedWidth />
+            M.WEGENSCHIMMEL@GMAIL.COM
+          </a>
+          <a href="/">
+            <FontAwesomeIcon icon={faGlobe} fixedWidth />
+            MANFREDWEGENSCHIMMEL.COM
+          </a>
+          <a href="https://www.instagram.com/manfred_wegenschimmel/">
+            <FontAwesomeIcon icon={faInstagram} fixedWidth />
+            MANFRED_WEGENSCHIMMEL
+          </a>
+          <address>
+            <FontAwesomeIcon icon={faLocationDot} fixedWidth />
+            KIRCHENPLATZ 5, 4943 GEINBERG
+          </address>
         </div>
       </main>
     </>
