@@ -23,25 +23,25 @@
     "@fortawesome/react-fontawesome": "3.5.0",
     "classnames": "2.5.1",
     "include-media": "2.0.0",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "next-seo": "7.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sharp": "0.35.6",
-    "yet-another-react-lightbox": "3.33.1"
+    "yet-another-react-lightbox": "3.33.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@playwright/test": "1.66.0",
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.6.12",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
-    "jsdom": "31.2.0",
-    "sass": "1.109.0",
-    "typescript": "7.0.2",
+    "jsdom": "31.3.0",
+    "sass": "2.1.0",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "engines": {
